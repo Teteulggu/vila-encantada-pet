@@ -44,15 +44,24 @@ com link público de preview.
 - `tests/site.spec.js` + `playwright.config.js` — checklist §11, SEO/schema, axe AA, sem-JS, reduced-motion.
 - `design.md`, `spec.md` — lei visual e especificação (não mexer).
 
+## Estado (2026-12-18) — TUDO CONCLUÍDO
+- `npm run build` ok (Vite + SSR + prerender); `npx playwright test` → **20/20 verdes** a 360px.
+- Screenshots em `test-results/` (mobile topo/servicos/daycare/faq/inteiro + desktop).
+- Repo: `https://github.com/Teteulggu/vila-encantada-pet` — main só tem commit bootstrap vazio;
+  conteúdo todo na branch `site` → **PR #1 aberto aguardando aprovação**:
+  `https://github.com/Teteulggu/vila-encantada-pet/pull/1`
+- Preview no ar: **`https://teteulggu.github.io/vila-encantada-pet/`** (HTTP 200, HTML pré-renderizado;
+  robots/llms/sitemap/img 200; canonical = URL ao vivo; 10 links wa.me no HTML).
+- Deploy: workflow `.github/workflows/deploy.yml` (Pages `build_type=workflow`), dispara em push em
+  `site`/`main`. **Armadilha resolvida:** o environment `github-pages` só aceitava a branch `main`
+  (protection rule) → adicionada policy da branch `site`
+  (`POST .../environments/github-pages/deployment-branch-policies -f name=site -f type=branch`).
+
 ## Pendências / próximos passos
-1. Aguardar `npm install` + `npx playwright install chromium` (shell de background).
-2. `npm run build` → corrigir erros de build/hidratação.
-3. `npx playwright test` → zerar falhas (axe pode apontar contraste; chip/foco; FAQ onToggle).
-4. Screenshot de verificação (ícone WhatsApp, layout 360px) — preciso olhar a imagem.
-5. `git init` → repo GitHub `vila-encantada-pet` (owner Teteulggu) → branch `site` →
-   **PR pra main** (aguardar aprovação do usuário) → GitHub Pages a partir da branch `site`
-   → link `https://teteulggu.github.io/vila-encantada-pet/`.
-6. Relatório: checklist §11 + o que ficou "a confirmar com o cliente".
+1. Aprovar o PR #1 (merge na main só pelo usuário).
+2. Trocar o domínio (canonical/OG/sitemap/robots/llms) quando o cliente tiver domínio próprio.
+3. Validar com o cliente: preços ("a partir de"), vacinas no FAQ, nota Google, leva-e-traz,
+   formas de pagamento, fotos/logotipo oficiais.
 
 ## Comandos de verificação
 - Build: `npm run build`
