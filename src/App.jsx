@@ -67,7 +67,13 @@ function Cabecalho() {
   return (
     <header className="header">
       <div className="wrap cabecalho-in">
-        <a className="logo" href="#inicio">Vila Encantada <span>Pet</span></a>
+        <a className="logo" href="#inicio">
+          <img src="img/logo-256.webp"
+            srcSet="img/logo-128.webp 128w, img/logo-256.webp 256w"
+            sizes="30px" width="256" height="256" loading="lazy" decoding="async"
+            alt="Logo da Vila Encantada Pet Shop e Day Care" />
+          Vila Encantada <span>Pet</span>
+        </a>
         <nav className="nav" aria-label="Navegação principal">
           <a href="#servicos">Serviços</a>
           <a href="#daycare">Day Care</a>
@@ -85,7 +91,6 @@ function Hero() {
     <section className="hero" id="inicio" aria-labelledby="titulo-principal">
       <div className="wrap hero-in">
         <div className="hero-texto reveal">
-          <p className="eyebrow">Vila Encantada Pet · Centro, Santa Cruz do Sul</p>
           <h1 id="titulo-principal">Seu pet merece a <span className="sublinhado">magia</span> do nosso cuidado</h1>
           <p className="sub">Banho, tosa, creche e hospedagem no Centro de Santa Cruz do Sul — livre de baias e gaiolas, com foto do seu pet pra você acompanhar.</p>
           <div className="botoes">
@@ -294,6 +299,11 @@ function Local() {
         <h2 id="t-local" className="reveal">Onde fica a Vila Encantada</h2>
         <div className="local reveal">
           <div className="local-info">
+            <iframe
+              className="mapa"
+              title="Mapa da Vila Encantada Pet — Rua Ernesto Alves, 1244, Centro, Santa Cruz do Sul"
+              src={`https://maps.google.com/maps?q=${CLIENTE.geo.lat},${CLIENTE.geo.lng}&z=17&output=embed`}
+              width="640" height="260" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <address>
               {CLIENTE.rua} — {CLIENTE.bairro}<br />
               {CLIENTE.cidade}/{CLIENTE.uf} · CEP {CLIENTE.cep}

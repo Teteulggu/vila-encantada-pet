@@ -29,6 +29,12 @@ com link público de preview.
   Sem `AggregateRating`.
 - **WhatsApp verde:** texto branco não passa em AA nesse verde → botão usa `--ink` escuro.
 - **Horários:** seg–sex 8h30–12h e 13h30–18h, sáb 8h–12h (ficha do Google, dez/2026), dom fechado.
+- **Logo (2026-12-18):** geração de imagem por IA indisponível (`Invalid credential`) → selo desenhado
+  em Pillow (`tools/gerar-logo.py`, paleta do design.md) → `public/img/logo-128/256.webp` no header.
+  **Trocar pela logo oficial** quando o cliente mandar.
+- **Mapa:** iframe Google Maps `output=embed` com `q=` nas coordenadas de `CLIENTE.geo` (pin exato),
+  `loading="lazy"`, título p/ axe; vem antes do endereço em `.local-info`.
+- **Eyebrow removido** do hero (pedido do usuário).
 
 ## Arquivos-chave
 - `index.html` — template Vite: head com title/meta/OG/canonical + JSON-LD (LocalBusiness,
