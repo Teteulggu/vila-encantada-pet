@@ -160,6 +160,7 @@ a { color: var(--berry); }
   white-space: nowrap;
 }
 .logo span { color: var(--berry); }
+.logo img { display: inline-block; width: 30px; height: 30px; vertical-align: -8px; margin-right: 6px; border-radius: 8px; }
 .nav { display: none; }
 .nav a {
   color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem;
@@ -169,11 +170,6 @@ a { color: var(--berry); }
 
 /* ---------------- Hero ---------------- */
 .hero { padding-block: 32px 48px; scroll-margin-top: calc(var(--header-h) + 8px); }
-.eyebrow {
-  font-size: .85rem; font-weight: 700; letter-spacing: .02em;
-  color: var(--berry); text-transform: none;
-  margin-bottom: 8px;
-}
 .sublinhado {
   background: linear-gradient(transparent 62%, var(--butter) 62%, var(--butter) 92%, transparent 92%);
   padding-inline: 2px;
@@ -482,6 +478,12 @@ a { color: var(--berry); }
 .local-foto { margin: 0; }
 .local-foto img { border-radius: var(--radius); width: 100%; }
 .local-foto figcaption { font-size: .8rem; color: var(--ink-soft); margin-top: 8px; }
+/* mapa com o ponto exato da Vila (pin do Google Maps) */
+.mapa {
+  display: block; width: 100%; height: 220px; border: 0;
+  border-radius: var(--radius); background: var(--aqua-soft);
+  box-shadow: var(--shadow-hard); margin-bottom: 20px;
+}
 
 /* ---------------- CTA final ---------------- */
 .cta-final {
@@ -544,6 +546,11 @@ a { color: var(--berry); }
   /* pílula enxuta no canto: não cobre preço nem botão do card */
   .wa-float { padding: 12px 16px; font-size: .92rem; gap: 8px; }
   .wa-float svg { width: 20px; height: 20px; }
+  /* logo + wordmark + botão cabem em 360px sem rolagem horizontal */
+  .cabecalho-in { gap: 8px; }
+  .logo { font-size: 1rem; }
+  .logo img { width: 26px; height: 26px; vertical-align: -7px; margin-right: 4px; }
+  .mapa { height: 190px; }
 }
 
 @media (min-width: 641px) {
