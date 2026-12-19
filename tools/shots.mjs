@@ -2,7 +2,7 @@
    Uso: iniciar `npm run preview -- --port 4173` e depois `node tools/shots.mjs` */
 import { chromium } from '@playwright/test'
 
-const url = 'http://localhost:4173/'
+const url = process.argv[2] || 'http://localhost:4173/'
 const browser = await chromium.launch()
 
 const mobile = await browser.newPage({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2 })
