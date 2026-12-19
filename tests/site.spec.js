@@ -13,6 +13,17 @@ test.describe('Checklist §11 — mobile 360px', () => {
     expect(w).toBeLessThanOrEqual(360)
   })
 
+  test('textos visíveis sem travessão, sem bastidor de preview e preço do card alinhado ao "a partir de"', async ({ page }) => {
+    await page.goto('/')
+    const txt = await page.locator('body').innerText()
+    expect(txt).not.toMatch(/—/) // regra do dono: travessão não aparece em texto visível
+    expect(txt).not.toMatch(/preview|fechamento|liberar as|referência do|validação do/i)
+    expect(txt).not.toMatch(/\bV8\b|\bV10\b|tosse dos canis|climatiz|pernoite monitorado|todo dia/i)
+    // card padrão é o porte P: banho R$ 70, igual ao "a partir de R$ 70" do hero e do FAQ
+    expect(norm(await page.locator('[data-servico="banho"] .valor').innerText())).toBe(norm(brl(SERVICOS[0].preco.P)))
+    expect(norm(await page.locator('.hero .sub').innerText())).toContain('Santa Cruz do Sul')
+  })
+
   test('hero comunica serviço + cidade + CTA sem precisar rolar', async ({ page }) => {
     await page.goto('/')
     const h1 = page.locator('h1')
@@ -70,9 +81,9 @@ test.describe('Checklist §11 — mobile 360px', () => {
     // flutuante, header, local e CTA final = mensagem genérica
     expect(decodifica(await page.locator('.wa-float').getAttribute('href'))).toBe(WA_GENERICO)
     expect(decodifica(await page.locator('.header .btn').getAttribute('href'))).toBe(WA_GENERICO)
-    // hero = banho no porte M
+    // hero = banho no porte P (mesmo padrão "a partir de" dos cards)
     expect(decodifica(await page.locator('.hero .btn-primario').getAttribute('href'))).toBe(
-      SERVICOS[0].msg.replace('{X}', 'M'),
+      SERVICOS[0].msg.replace('{X}', 'P'),
     )
   })
 
@@ -322,15 +333,15 @@ test.describe('Sem JavaScript (crawler sem renderização)', () => {
 
   test('preços, FAQ e links de WhatsApp estão no HTML', async ({ page }) => {
     await page.goto('/')
-    // preço de cada card já no HTML (porte M)
+    // preço de cada card já no HTML (porte P, o do "a partir de")
     for (const s of Object.values(SERVICOS)) {
       const card = page.locator(`[data-servico="${s.id}"]`)
-      expect(norm(await card.locator('.valor').textContent())).toBe(norm(brl(s.preco.M)))
+      expect(norm(await card.locator('.valor').textContent())).toBe(norm(brl(s.preco.P)))
       expect(norm(await card.locator('.duracao').textContent())).toBe(
-        s.dur.M ? `· cerca de ${fmtDur(s.dur.M)}` : '· por diária',
+        s.dur.P ? `· cerca de ${fmtDur(s.dur.P)}` : '· por diária',
       )
       const href = await card.locator('a.js-wa').getAttribute('href')
-      expect(decodifica(href)).toBe(s.msg.replace('{X}', 'M'))
+      expect(decodifica(href)).toBe(s.msg.replace('{X}', 'P'))
     }
     // FAQ inteiro como texto
     for (const q of FAQ) {

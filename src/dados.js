@@ -69,7 +69,7 @@ export const SERVICOS = [
     id: 'tosa-higienica',
     nome: 'Tosa higiênica',
     rotulo: 'tosa higiênica',
-    desc: 'Acabamento rápido nas patinhas, barriga e região íntima — e limpeza de ouvidos no mesmo horário.',
+    desc: 'Acabamento rápido nas patinhas, barriga e região íntima, com limpeza de ouvidos no mesmo horário.',
     inclui: ['Patinhas e barriga', 'Região íntima', 'Limpeza de ouvidos'],
     preco: { P: 45, M: 55, G: 65 },
     dur: { P: 30, M: 40, G: 50 },
@@ -81,7 +81,7 @@ export const SERVICOS = [
     nome: 'Day Care (creche)',
     rotulo: 'day care',
     desc: 'Um dia inteiro de brincadeira supervisionada, descanso e relatório com fotos. Seu pet volta pra casa feliz e cansado do jeito bom.',
-    inclui: ['Brincadeiras supervisionadas', 'Descanso em ambiente climatizado', 'Relatório com fotos'],
+    inclui: ['Brincadeiras supervisionadas', 'Descanso em área tranquila', 'Relatório com fotos'],
     preco: { P: 55, M: 65, G: 75 },
     dur: { P: null, M: null, G: null },
     msg: 'Oi! Quero saber sobre a creche (day care) pro meu cachorro (porte {X}). Como funciona a avaliação?',
@@ -97,8 +97,8 @@ export const SERVICOS = [
     id: 'hospedagem',
     nome: 'Hospedagem',
     rotulo: 'hospedagem',
-    desc: 'Vai viajar? Seu pet fica na Vila com rotina de creche, pernoite monitorado e foto e vídeo todo dia pra você matar a saudade.',
-    inclui: ['Pernoite monitorado', 'Rotina de creche inclusa', 'Foto e vídeo todo dia'],
+    desc: 'Vai viajar? Seu pet fica na Vila com rotina de creche, pernoite na Vila e fotos e vídeos durante a estadia pra você matar a saudade.',
+    inclui: ['Pernoite na Vila', 'Rotina de creche inclusa', 'Fotos e vídeos durante a estadia'],
     preco: { P: 80, M: 95, G: 115 },
     dur: { P: null, M: null, G: null },
     msg: 'Oi! Quero hospedagem pro meu cachorro (porte {X}). Como funciona e tem vaga?',
@@ -114,18 +114,18 @@ export const SERVICOS = [
 
 // FAQ — espelhado 1:1 no JSON-LD FAQPage do index.html (o teste garante isso)
 export const FAQ = [
-  { p: 'Precisa agendar?', r: 'Sim — pelo WhatsApp, assim seu pet tem horário reservado e não espera em fila.' },
+  { p: 'Precisa agendar?', r: 'Sim, pelo WhatsApp, assim seu pet tem horário reservado e não espera em fila.' },
   {
     p: 'Quanto custa banho e tosa em Santa Cruz do Sul?',
     r: 'Na Vila Encantada o banho começa a partir de R$ 70 e o banho com tosa a partir de R$ 100, conforme o porte do seu cachorro. Toque em Agendar e o valor é confirmado no WhatsApp antes de marcar.',
   },
   {
     p: 'Aceita cachorro grande?',
-    r: 'Aceita — todos os portes são bem-vindos, sempre após uma avaliação de adaptação pra garantir que ele se dê bem com a turminha.',
+    r: 'Aceita sim: todos os portes são bem-vindos, sempre após uma avaliação de adaptação pra garantir que ele se dê bem com a turminha.',
   },
   {
     p: 'Quais vacinas a creche exige?',
-    r: 'Pedimos as vacinas em dia: V8 ou V10, antirrábica e tosse dos canis. Confirme a lista no WhatsApp antes da primeira visita.',
+    r: 'Vacinas em dia são obrigatórias. A lista certinha a gente confirma com você no WhatsApp antes da primeira visita.',
   },
   {
     p: 'Quanto tempo demora o banho?',
@@ -133,18 +133,18 @@ export const FAQ = [
   },
   {
     p: 'Vocês levam e trazem o pet?',
-    r: 'A retirada e a entrega são combinadas no WhatsApp — chama a Vila pra confirmar como fica na sua rotina.',
+    r: 'A retirada e a entrega são combinadas no WhatsApp. Chama a Vila pra confirmar como fica na sua rotina.',
   },
   {
     p: 'Quais formas de pagamento vocês aceitam?',
-    r: 'As formas de pagamento são combinadas no WhatsApp no agendamento — chama a Vila pra confirmar antes da primeira visita.',
+    r: 'As formas de pagamento são combinadas no WhatsApp no agendamento. Chama a Vila pra confirmar antes da primeira visita.',
   },
 ]
 
 export const PASSOS_DAYCARE = [
   { t: 'Avaliação de adaptação', d: 'A gente apresenta seu pet à turma e acompanha os primeiros momentos com calma.' },
   { t: 'Rotina de brincadeiras', d: 'O dia inteiro de brincadeira supervisionada, com a turma dividida por porte.' },
-  { t: 'Descanso climatizado', d: 'Pausa pra dormir em ambiente climatizado no horário calmo do meio-dia.' },
+  { t: 'Descanso tranquilo', d: 'Pausa pra dormir em ambiente tranquilo no horário calmo do meio-dia.' },
   { t: 'Relatório com fotos', d: 'Você recebe as fotos do dia e sabe exatamente como foi a tarde dele.' },
 ]
 
@@ -152,13 +152,13 @@ export const PASSOS_DAYCARE = [
 export const FAIXA_DIA = [
   { h: '8h30', t: 'Chegada e passeio' },
   { h: '10h', t: 'Brincadeira supervisionada' },
-  { h: '12h', t: 'Descanso em ambiente climatizado' },
+  { h: '12h', t: 'Descanso na área tranquila' },
   { h: '13h30', t: 'A turma de novo junto' },
   { h: '18h', t: 'Você leva pra casa com as fotos do dia' },
 ]
 
 export const DIFERENCIAIS = [
-  { t: 'Livre de baias e gaiolas', d: 'Seu cachorro circula livre pelo espaço, sem baia e sem gaiola — é assim que a Vila se apresenta.', ico: 'escudo' },
+  { t: 'Livre de baias e gaiolas', d: 'Seu cachorro circula livre pelo espaço, sem baia e sem gaiola, é assim que a Vila se apresenta.', ico: 'escudo' },
   { t: 'Foto e relatório pro tutor', d: 'Você recebe foto do seu pet durante o banho e o relatório do dia na creche.', ico: 'camera' },
   { t: 'Equipe chamada de “dindos”', d: 'A equipe que os clientes chamam de dindos cuida de cada aluno pelo nome e pela história.', ico: 'coracao' },
   { t: 'Banho relaxante com cromoterapia', d: 'Banho relaxante, com cromoterapia se quiser, e hidratação pra pelagem macia.', ico: 'gota' },
@@ -177,12 +177,12 @@ export const GALERIA = [
 // Google entram quando o cliente liberar — nunca inventar.
 export const PROVA = [
   { num: '+5 mil', txt: 'seguidores no Instagram oficial, com a conta postando toda semana', fonte: 'Instagram @vilaencantada.pet · dez/2026' },
-  { num: '2 anos', txt: 'de Vila, comemorados em 2026 — negócio ativo desde outubro de 2024', fonte: 'Registro público da empresa' },
+  { num: '2 anos', txt: 'de Vila, comemorados em 2026, negócio ativo desde outubro de 2024', fonte: 'Registro público da empresa' },
   { num: 'Sem gaiola', txt: 'livre de baias e gaiolas, como a própria Vila se apresenta aos tutores', fonte: 'Bio oficial do Instagram' },
 ]
 
 export const HORARIOS = [
   { dia: 'Segunda a sexta', hora: '8h30–12h e 13h30–18h' },
   { dia: 'Sábado', hora: '8h–12h' },
-  { dia: 'Domingo', hora: 'Fechado' },
+  { dia: 'Domingo', hora: 'Sem atendimento' },
 ]
