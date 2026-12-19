@@ -92,9 +92,9 @@ function Hero() {
       <div className="wrap hero-in">
         <div className="hero-texto reveal">
           <h1 id="titulo-principal">Seu pet merece a <span className="sublinhado">magia</span> do nosso cuidado</h1>
-          <p className="sub">Banho, tosa, creche e hospedagem no Centro de Santa Cruz do Sul — livre de baias e gaiolas, com foto do seu pet pra você acompanhar.</p>
+          <p className="sub">Banho, tosa, creche e hospedagem no Centro de Santa Cruz do Sul, livre de baias e gaiolas, com foto do seu pet pra você acompanhar.</p>
           <div className="botoes">
-            <a className="btn btn-primario" href={wa(SERVICOS[0].msg.replace('{X}', 'M'))}>Agendar banho</a>
+            <a className="btn btn-primario" href={wa(SERVICOS[0].msg.replace('{X}', 'P'))}>Agendar banho</a>
             <a className="btn btn-secundario" href="#servicos">Ver serviços e preços</a>
           </div>
           <p className="prova-linha">+5 mil seguidores no Instagram · Livre de baias e gaiolas · Centro, Santa Cruz do Sul</p>
@@ -129,7 +129,7 @@ function Hero() {
 }
 
 function CardServico({ s }) {
-  const [porte, setPorte] = useState('M')
+  const [porte, setPorte] = useState('P')
   const dur = s.dur[porte]
   return (
     <article className={`card reveal${s.destaque ? ' card-destaque' : ''}`} data-servico={s.id}>
@@ -164,7 +164,7 @@ function CardServico({ s }) {
         <span className="duracao">· {dur ? `cerca de ${fmtDur(dur)}` : 'por diária'}</span>
       </p>
       <a className="btn btn-primario js-wa" href={wa(s.msg.replace('{X}', porte))}>
-        Agendar este<span className="sr-only"> {s.rotulo} pelo WhatsApp</span>
+        Agendar este<span className="sr-only"> serviço de {s.rotulo} pelo WhatsApp</span>
       </a>
     </article>
   )
@@ -174,7 +174,7 @@ function Servicos() {
   return (
     <section className="secao" id="servicos" aria-labelledby="t-servicos">
       <div className="wrap">
-        <p className="resumo-citavel reveal">Banho a partir de R$ 70, banho com tosa a partir de R$ 100, creche e hospedagem por diária — tudo no Centro de Santa Cruz do Sul.</p>
+        <p className="resumo-citavel reveal">Banho a partir de R$ 70, banho com tosa a partir de R$ 100, creche e hospedagem por diária, tudo no Centro de Santa Cruz do Sul.</p>
         <h2 id="t-servicos" className="reveal">Serviços e preços</h2>
         <p className="intro reveal">Escolha o porte do seu cachorro e veja o preço e o tempo de cada serviço. Todo valor é “a partir de”, e o fechado a gente combina no WhatsApp.</p>
         <div className="grade-cards">
@@ -191,7 +191,7 @@ function DayCare() {
     <section className="secao secao-aqua" id="daycare" aria-labelledby="t-daycare">
       <div className="wrap">
         <h2 id="t-daycare" className="reveal">Como funciona o day care no Centro de Santa Cruz do Sul</h2>
-        <p className="intro reveal">A creche da Vila é pra cachorro que precisa de companhia e espaço pra brincar o dia inteiro — sem baia, sem gaiola.</p>
+        <p className="intro reveal">A creche da Vila é pra cachorro que precisa de companhia e espaço pra brincar o dia inteiro, sem baia e sem gaiola.</p>
         <ol className="passos reveal">
           {PASSOS_DAYCARE.map((p, i) => (
             <li key={p.t}>
@@ -201,7 +201,7 @@ function DayCare() {
             </li>
           ))}
         </ol>
-        <h3 className="titulo-faixa reveal">Um dia na creche <span>(exemplo de rotina)</span></h3>
+        <h3 className="titulo-faixa reveal">Um dia na creche</h3>
         <ul className="faixa-dia reveal">
           {FAIXA_DIA.map((f) => (
             <li key={f.h}><span className="h">{f.h}</span> {f.t}</li>
@@ -239,7 +239,7 @@ function Galeria() {
     <section className="secao" id="galeria" aria-labelledby="t-galeria">
       <div className="wrap">
         <h2 id="t-galeria" className="reveal">Pets cuidados na Vila</h2>
-        <p className="intro reveal">Fotos de referência do preview — no fechamento, entram as fotos reais dos alunos da Vila.</p>
+        <p className="intro reveal">Um pouquinho do nosso dia: banho, tosa, brincadeira e muito carinho.</p>
         <div className="galeria reveal">
           {GALERIA.map((f) => (
             <figure key={f.src}>
@@ -268,7 +268,6 @@ function Prova() {
             </div>
           ))}
         </div>
-        <p className="nota-preco reveal">Depoimentos e nota do Google entram aqui assim que o cliente liberar as avaliações reais — a gente não inventa nota.</p>
       </div>
     </section>
   )
@@ -301,11 +300,11 @@ function Local() {
           <div className="local-info">
             <iframe
               className="mapa"
-              title="Mapa da Vila Encantada Pet — Rua Ernesto Alves, 1244, Centro, Santa Cruz do Sul"
+              title="Mapa da Vila Encantada Pet, Rua Ernesto Alves, 1244, Centro, Santa Cruz do Sul"
               src={`https://maps.google.com/maps?q=${CLIENTE.geo.lat},${CLIENTE.geo.lng}&z=17&output=embed`}
               width="640" height="260" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <address>
-              {CLIENTE.rua} — {CLIENTE.bairro}<br />
+              {CLIENTE.rua}, {CLIENTE.bairro}<br />
               {CLIENTE.cidade}/{CLIENTE.uf} · CEP {CLIENTE.cep}
             </address>
             <table className="horarios">
@@ -316,7 +315,7 @@ function Local() {
                 ))}
               </tbody>
             </table>
-            <p className="nota-preco">Horários conforme a ficha do Google (dez/2026) — vale confirmar com a equipe no WhatsApp.</p>
+            <p className="nota-preco">Feriados e datas especiais a gente combina no WhatsApp.</p>
             <div className="botoes">
               <a className="btn btn-secundario"
                 href={`https://www.google.com/maps/search/?api=1&query=${CLIENTE.geo.lat},${CLIENTE.geo.lng}`}
@@ -332,7 +331,6 @@ function Local() {
               sizes="(max-width: 900px) 100vw, 50vw"
               width="640" height="427" loading="lazy" decoding="async"
               alt="Área de brincadeira com grama sintética na Vila Encantada Pet" />
-            <figcaption>Foto de referência do ambiente — a fachada real entra no fechamento.</figcaption>
           </figure>
         </div>
       </div>
@@ -364,7 +362,7 @@ function Rodape() {
         <div>
           <p className="rodape-nome">{CLIENTE.nome}</p>
           <address>
-            {CLIENTE.rua} — {CLIENTE.bairro}, {CLIENTE.cidade}/{CLIENTE.uf}, CEP {CLIENTE.cep}<br />
+            {CLIENTE.rua}, {CLIENTE.bairro}, {CLIENTE.cidade}/{CLIENTE.uf}, CEP {CLIENTE.cep}<br />
             <a href={`tel:+${CLIENTE.whatsapp}`}>{CLIENTE.telefoneFmt}</a> ·{' '}
             <a href={CLIENTE.instagram} target="_blank" rel="noopener">
               {CLIENTE.instagramHandle}<span className="sr-only"> (abre em nova aba)</span>
@@ -373,7 +371,7 @@ function Rodape() {
         </div>
         <div>
           <p className="rodape-tit">Horários</p>
-          <p>Seg a sex 8h30–12h e 13h30–18h<br />Sáb 8h–12h · Dom fechado</p>
+          <p>Seg a sex 8h30–12h e 13h30–18h<br />Sáb 8h–12h · Dom sem atendimento</p>
         </div>
         <div>
           <p className="rodape-tit">Serviços</p>
@@ -381,7 +379,7 @@ function Rodape() {
         </div>
       </div>
       <div className="wrap rodape-fim">
-        <small>© 2026 {CLIENTE.nome} · Site em preview, aguardando validação do cliente.</small>
+        <small>© 2026 {CLIENTE.nome}</small>
       </div>
     </footer>
   )

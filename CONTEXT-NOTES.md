@@ -35,6 +35,16 @@ com link público de preview.
 - **Mapa:** iframe Google Maps `output=embed` com `q=` nas coordenadas de `CLIENTE.geo` (pin exato),
   `loading="lazy"`, título p/ axe; vem antes do endereço em `.local-info`.
 - **Eyebrow removido** do hero (pedido do usuário).
+- **Rodada de polish (2026-12-18):** bastidor fora (sem "preview/fechamento/liberar/foto de
+  referência/validação do cliente" visível; footer só © 2026 nome); zero travessão "—" em texto
+  visível (só comentários); card padrão = **porte P** (mostra R$ 70 = "a partir de R$ 70" do
+  hero/FAQ; botão do hero também P); suavizados: vacinas do FAQ sem lista inventada ("vacinas em
+  dia obrigatórias, lista certinha no WhatsApp"), domingo "Sem atendimento", "área tranquila"
+  no lugar de climatizado, "Pernoite na Vila" e "fotos e vídeos durante a estadia" no lugar de
+  monitorado/todo dia; "Um dia na creche" sem "(exemplo de rotina)".
+- **Testes:** 21/21 (novo teste de regressão: sem travessão/bastidor, card = preço do "a partir de").
+- **`tools/verify-wa.mjs`:** confere 1 a 1 os 10 botões wa.me (número 5551991438709 + mensagem)
+  e o tel: do rodapé ((51) 99143-8709).
 
 ## Arquivos-chave
 - `index.html` — template Vite: head com title/meta/OG/canonical + JSON-LD (LocalBusiness,
